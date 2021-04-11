@@ -1,4 +1,13 @@
 
+| field | field | field | Type |Description | Values |
+|--- |--- |--- |--- |--- |--- |
+geo_component |          |       |       |      |   |
+_ |  geoscale      |       | enum      |   Indicates the scale of emissions estiamtions   | "national"; "sub-national"; "grid"  |
+_ |  scale_name      |     | enum      |   The name of geographical scale based on geoscale refrence    | "country";"region", "municpality"; "grid"  |
+_ |  geoname      |     | string      |   The name of geographical unit as indicated in the data source    |   |
+ghg_emissions |          |       |       |   List of GHG emissions data by data source   |   |
+_ |  data_source      |       |       |   Information about the data source   |   |
+_ |  _      |   data_source_name    |       |   Information about the data source   |   |
 
 ```json
 [
