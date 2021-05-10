@@ -86,7 +86,7 @@ An emission object is composed of 4 main components:
 | data_source |      |   |  Yes  |        |  json object containing information related to the data source ||
 | .           | name |  |  Yes  | string | The name of the data sources as defined in the repository structure (e.g. "wri", "cdp"...) | wri, gcp, cdp |
 | .           | link |  |  No   | string | Http link to the datasource |  |
-| .           | data_source_properties |  |  No   | | json object containing specific data source properties |  |
+| .           | properties |  |  No   | | json object containing specific data source properties |  |
 | .           | .      | scenario |  No   | | The used scenario for filling empty emission values |  |
 | .           | .      | description |  No   | | Short description of data source |  |
 | geo_component |      |   |  Yes  |        |  json object containing information related to the geographical entity ||
