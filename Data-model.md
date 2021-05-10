@@ -30,6 +30,10 @@ An emission object is composed of 4 main components:
 		"data_source": {
 			"name": "gcp",
 			"link": "url",
+                        "properties": {
+                                "description": "This is a short description of data source",
+                                "provider": "gcp"
+                        }
 		},
 		"geo_component": {
 			"scale": "Country",
