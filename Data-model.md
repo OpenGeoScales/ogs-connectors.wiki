@@ -19,7 +19,7 @@ Every dataset is stored in one file composed of n lines, in a way that each line
 The goal here is to store as much as possible information with respect to a normalized schemas while keeping flexibility when data soruces provide specific information.
 
 An emission object is composed of 4 main components:
-- **data_source:** Information related to data sources such as name, link, description...
+- **data_source:** Information related to data sources such as name, link, description... Data-source specific attributes may be stored in property object inside `data_source`.
 - **geo_component:** Information describing the geographical entity where the emission is referring to such as name, iso-code, geo-scale...
 - **date:** The date of the reported emission.
 - **emission:** Information describing the emission characteristics: gas, sector, unit, value.
