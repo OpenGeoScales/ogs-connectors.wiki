@@ -81,7 +81,7 @@ An emission object is composed of 4 main components:
 }
 ```
 
-| OGS-field | OGS-field | OGS-field | Obligatory |  Type | Description | Values |
+| field | field | field | Obligatory |  Type | Description | Values |
 |--- |--- |--- |--- |--- |--------------- |--- |
 | data_source |      |   |  Yes  |        |  json object containing information related to the data source ||
 | .           | name |  |  Yes  | string | The name of the data sources as defined in the repository structure (e.g. "wri", "cdp"...) | wri, gcp, cdp |
