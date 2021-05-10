@@ -93,7 +93,7 @@ An emission object is composed of 4 main components:
 | .           | scale |  |  Yes  | string | Spatial resolution of considered geocomponent based on a defined list | `country-group`; `country`; `city`; `grid` |
 | .           | name|  |  Yes  | string | The name of the geocomponent in lower case  | `france`; `italy` |
 | .           | identifier |  |  Yes  | string | json object containing pricipal identifier of the geo-component  |  |
-| .           | . | geoComponent_datasource_code |  No | string | The identifier of the geocomponent in the datasource reference system  |  |
+| .           | . | datasource_code |  No | string | The identifier of the geocomponent in the datasource reference system  |  |
 | date|      |   |  Yes  |     date   |  The date of emissions reporting ||
 
 ## Storage database
