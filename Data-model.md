@@ -91,10 +91,25 @@ An emission object is composed of 4 main components:
 | .           | .      | description |  No   | | Short description of data source |  |
 | geo_component |      |   |  Yes  |        |  json object containing information related to the geographical entity ||
 | .           | scale |  |  Yes  | string | Spatial resolution of considered geocomponent based on a defined list | `country-group`; `country`; `city`; `grid` |
-| .           | name|  |  Yes  | string | The name of the geocomponent in lower case  | `france`; `italy` |
+| .           | name|  |  No | string | The name of the geocomponent in lower case  | `france`; `italy` |
 | .           | identifier |  |  Yes  | string | json object containing pricipal identifier of the geo-component  |  |
-| .           | . | datasource_code |  No | string | The identifier of the geocomponent in the datasource reference system  |  |
-| date|      |   |  Yes  |     date   |  The date of emissions reporting ||
+| .           | . | id |  Yes  | string | The geocomponent identifier used in the dataset (for exemple: FRA, FR, france)  |  |
+| .           | . | type |  Yes  | string | The type of identifier. Values should besenected from: alpha3, alpha2 or name  | `alpha3` `alpha2` `name` |
+| .           | properties |  |  No | string | json object containing specific geo-component properties  |  |
+| .           | . | datasource_code|  No | string | The identifier of the geocomponent in the datasource reference system  | `Account Number` |
+| date |      |   |  Yes  |     date   |  The date of emissions reporting ||
+| emission |      |   |  Yes  |     |  json object containing emissions values information ||
+| . |   sector   |   |  Yes (unless it is a city emission)  |     |   ||
+| . |   . |  sector_origin_name |  Yes (unless it is a city emission)  | string    | The sector name as mentioned in the raw data source  ||
+| . |   . |  sector_mapped_name |  No  | enum| Sector name based on the sector modalities mapping table  ||
+| . |   scope   |   |  Yes (only for city emission)  |     |   ||
+| . |   . |  scope_origin_name |  Yes (only for city emission)  | string    | The scope name as mentioned in the raw data source  ||
+| . |   . |  scope_mapped_name |  No  | enum| scope name based on the sector modalities mapping table  ||
+| . |   gas  |  |  Yes | enum| Gas name based on gas modalities table  ||
+| . |   value |  |  Yes | numeric| value of gas emisssion quantity as provided by the datasource  ||
+| . |   unit|   |  Yes   |     |   ||
+| . |   . |  unit used |  Yes   | string    | unit used for quantifying ghg emissions  ||
+| . |   . |  gwp_report_reference |  No  | string | scope name based on the sector modalities mapping table  ||
 
 ## Storage database
 
