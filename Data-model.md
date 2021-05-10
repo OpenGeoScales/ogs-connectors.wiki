@@ -14,9 +14,15 @@
 
 ### Data model
 
-The staging data model corresponds to the json structure below. 
+Staging data corresponds to the first step fro standardizing ghg emissiosn data.
 Every dataset is stored in one file composed of n lines, in a way that each line refers to an emission object with respect to a json structure.
+The goal here is to store as much as possible information with respect to a normalized schemas while keeping flexibility when data soruces provide specific information.
 
+An emission object is composed of 4 main components:
+- **data_source:** Information related to data sources such as name, link, description...
+- **geo_component:** Information describing the geographical entity where the emission is referring to such as name, iso-code, geo-scale...
+- **date:** The date of the reported emission.
+- **emission:** Information describing the emission characteristics: gas, sector, unit, value.
 
 ``` json
 {
@@ -75,22 +81,20 @@ Every dataset is stored in one file composed of n lines, in a way that each line
 }
 ```
 
-| field | field | field |field |  Type |Description | Values |
+| OGS-field | OGS-field | OGS-field | Obligatory |  Type | Description | Values |
 |--- |--- |--- |--- |--- |--- |--- |
-geo_component |          | |      |       |      |   |
-_ |  geoscale      |       |  |enum      |   Indicates the scale of emissions estiamtions   | "national"; "sub-national"; "grid"  |
-_ |  scale_name      |     | |enum      |   The name of geographical scale based on geoscale refrence    | "country";"region", "municpality"; "grid"  |
-_ |  geoname      |      | |string      |   The name of geographical unit as indicated in the data source    |   |
-ghg_emissions |          | |      |       |   List of GHG emissions data by data source   |   |
-_ |  data_source      |     |  |       |   Information about the data source   |   |
-_ |  _      |   data_source_name    ||  String     |   Name of data source as used in the repository   |  "ademe";"owid";"edgar"... |
-_ |  emissions      |       |       | |  Information about emissions  |   |
-_ |  _      |   year  |   |date    |   Date of reported emission  |   |
-_ |  _      |   units  |   | enum    |   used unit for emission estimation  |   |
-_ |  _      |   scopes  |     |  |   list of emission estimation by scope  |   |
-_ |  _      |   _  | scope_1    | numeric |   Scope 1 emission quantity |   |
-_ |  _      |   _  | scope_2    | numeric |   Scope 2 emission quantity |   |
-_ |  _      |   _  | scope_3    | numeric |   Scope 3 emission quantity |   |
+| data_source |      |   |  Yes  |        |  json object containing information related to the data source ||
+| .           | name |  |  Yes  | string | The name of the data sources as defined in the repository structure (e.g. "wri", "cdp"...) | wri, gcp, cdp |
+| .           | link |  |  No   | string | Http link to the datasource |  |
+| .           | data_source_properties |  |  No   | | json object containing specific data source properties |  |
+| .           | .      | scenario |  No   | | The used scenario for filling empty emission values |  |
+| .           | .      | description |  No   | | Short description of data source |  |
+| geo_component |      |   |  Yes  |        |  json object containing information related to the geographical entity ||
+| .           | scale |  |  Yes  | string | Spatial resolution of considered geocomponent based on a defined list | `country-group`; `country`; `city`; `grid` |
+| .           | name|  |  Yes  | string | The name of the geocomponent in lower case  | `france`; `italy` |
+| .           | identifier |  |  Yes  | string | json object containing pricipal identifier of the geo-component  |  |
+| .           | . | geoComponent_datasource_code |  No | string | The identifier of the geocomponent in the datasource reference system  |  |
+| date|      |   |  Yes  |     date   |  The date of emissions reporting ||
 
 ## Storage database
 
