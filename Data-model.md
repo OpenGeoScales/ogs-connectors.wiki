@@ -41,7 +41,10 @@ An emission object is composed of 4 main components:
 			"identifier": {
 				"id": "FRA",
 				"type": "alpha3"
-			}
+			},
+                        "properties": {
+                                "data_source_code": "FRA"
+                        }
 		},
 		"date": "2011-01-01",
 		"emission": {
