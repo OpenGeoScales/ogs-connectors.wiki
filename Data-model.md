@@ -18,6 +18,8 @@ Staging data corresponds to the first step fro standardizing ghg emissiosn data.
 Every dataset is stored in one file composed of n lines, in a way that each line refers to an emission object with respect to a json structure.
 The goal here is to store as much as possible information with respect to a normalized schemas while keeping flexibility when data soruces provide specific information.
 
+We may fill this excel file to store mapping information for each datasource: https://docs.google.com/spreadsheets/d/1CnTpHjZZZepgJ1o1VuQUN61ZaLLRtM1OhZzJU9HCPaY/edit#gid=2038606787
+
 An emission object is composed of 4 main components:
 - **data_source:** Information related to data sources such as name, link, description... Data-source specific attributes may be stored in property object inside `data_source`.
 - **geo_component:** Information describing the geographical entity where the emission is referring to such as name, iso-code, geo-scale... Data-source specific attributes relate to geographical entity may be stored in property object inside `geo_component`.
