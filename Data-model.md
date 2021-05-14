@@ -23,7 +23,7 @@ We may fill this excel file to store mapping information for each datasource: ht
 An emission object is composed of 4 main components:
 - **data_source:** Information related to data sources such as name, link, description... Data-source specific attributes may be stored in property object inside `data_source`.
 - **geo_component:** Information describing the geographical entity where the emission is referring to such as name, iso-code, geo-scale... Data-source specific attributes relate to geographical entity may be stored in property object inside `geo_component`.
-- **date:** The date of the reported emission.
+- **date:** The date of the reported emission. For yearly emission, set the day and month to be the first of January. 
 - **emission:** Information describing the emission characteristics: gas, sector, unit, value.
 
 ``` json
