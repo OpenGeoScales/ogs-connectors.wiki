@@ -148,17 +148,3 @@ Four groups are defined:
 }
 ```
 
-### OGS-FullAccess-Group
-
-```json
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Effect": "Allow",
-            "Action": "s3:*",
-            "Resource": "*"
-        }
-    ]
-}
-```
