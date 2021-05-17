@@ -7,15 +7,13 @@ For more information about IAM, see [AWS documentation](https://aws.amazon.com/i
 # User Groups
 
 Four groups are defined:
-- OGS-Admin-Group
-- OGS-Dev-Group
-- OGS-FullAccess-Group
-- OGS-Prod-Group
 
 | user group | persons | Allow | Deny |
 | ---- | --- | --- | --- | 
-| OGS-Dev-Group | `Yann-B` `Diem-B` `Sebastien-B` `Ernesto-G` `Florestan-C` `Lara-K` `Clement-J` `Line-T` `David-J`| Read and write objects in development folder | No access to other folders except development |
-| OGS-Prod-Group | | Read and write objects in development and production folder | No access to other folders except development and production |
+| OGS-Dev-Group | Read and write objects in development folder | No access to other folders except development |
+| OGS-Prod-Group | Read and write objects in development and production folder | No access to other folders except development and production |
+| OGS-FullAccess-Group | Full access to aws s3 |  |
+| OGS-Admin-Group | Administration of aws s3 |  |
 
 ## Strategies
 
