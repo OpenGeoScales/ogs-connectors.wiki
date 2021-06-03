@@ -1,3 +1,5 @@
+For the exposure model, we choosed to adopt an embeded data model in accordance with the application use cases.  
+
 ```json
 {
 	"geo_component": {
