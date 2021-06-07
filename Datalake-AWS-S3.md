@@ -69,7 +69,7 @@ After having properly done the authentication, you can start having access to th
 * local_file is the path to the local file that has to be uploaded to s3
 * serer_file is the path to where the file will be uploaded in the bucket on s3
 
-**Exemple:** s3.Bucket('ogs-dev').upload_file(Filename='grid_edgar.dat', Key='data/raw/goe-ref/grid_edgar.dat')
+**Exemple:** `s3.Bucket('ogs-dev').upload_file(Filename='grid_edgar.dat', Key='data/raw/goe-ref/grid_edgar.dat')`
 
 This uploads the file 'grid_edgar.dat' in the path ogs-dev/data/raw/goe-ref/grid_edgar.dat on S3.
 
